@@ -18,14 +18,6 @@
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-            }
           }
         }
       }
@@ -57,12 +49,9 @@
       color: #e9edef;
       border-radius: 12px 0px 12px 12px;
     }
-    @keyframes pulse-subtle {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.85; transform: scale(1.02); }
-    }
-    .animate-pulse-subtle {
-      animation: pulse-subtle 3s infinite ease-in-out;
+    .dropzone-hover {
+      border-color: #818cf8 !important;
+      background-color: rgba(99, 102, 241, 0.1) !important;
     }
   </style>
 </head>
@@ -74,8 +63,8 @@
       <div class="w-6 h-6 rounded-md bg-gradient-to-tr from-indigo-500 to-emerald-400 flex items-center justify-center font-extrabold text-xs text-slate-950 shadow-md shadow-indigo-500/20">
         MD
       </div>
-      <span class="text-xs font-semibold tracking-wide text-slate-200">MakeDifference <span class="text-indigo-400 font-mono text-[11px] font-normal">v2.0 Desktop</span></span>
-      <span class="text-[10px] bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded-full font-medium">Standalone Enterprise Edition</span>
+      <span class="text-xs font-semibold tracking-wide text-slate-200">MakeDifference <span class="text-indigo-400 font-mono text-[11px] font-normal">v2.5 Enterprise</span></span>
+      <span class="text-[10px] bg-purple-500/10 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded-full font-medium">Localhost + AI PDF Engine</span>
     </div>
 
     <div class="flex items-center space-x-4 text-xs">
@@ -101,21 +90,26 @@
           <nav class="space-y-1">
             <button onclick="switchTab('dashboard')" id="nav-dashboard" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-200 bg-indigo-600/15 border border-indigo-500/30 shadow-sm transition">
               <i data-lucide="layout-dashboard" class="w-4 h-4 text-indigo-400"></i>
-              <span>Executive Dashboard</span>
+              <span>Dashboard</span>
             </button>
             <button onclick="switchTab('leads')" id="nav-leads" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 transition">
               <i data-lucide="users" class="w-4 h-4 text-slate-400"></i>
               <span class="flex-1 text-left">Leads Explorer & CRM</span>
               <span id="sidebarLeadCount" class="text-[10px] font-mono bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded">312</span>
             </button>
+            <button onclick="switchTab('pdf')" id="nav-pdf" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 transition">
+              <i data-lucide="file-up" class="w-4 h-4 text-purple-400"></i>
+              <span class="flex-1 text-left">AI PDF Uploader</span>
+              <span class="text-[9px] bg-purple-500/20 text-purple-300 border border-purple-500/30 px-1.5 py-0.5 rounded font-mono font-semibold">AI Lead Extractor</span>
+            </button>
             <button onclick="switchTab('studio')" id="nav-studio" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 transition">
               <i data-lucide="smartphone" class="w-4 h-4 text-slate-400"></i>
               <span>AI Pitch Studio</span>
             </button>
             <button onclick="switchTab('cockpit')" id="nav-cockpit" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 transition">
-              <i data-lucide="send" class="w-4 h-4 text-emerald-400"></i>
-              <span class="flex-1 text-left">Outreach Cockpit</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <i data-lucide="bot" class="w-4 h-4 text-cyan-400"></i>
+              <span class="flex-1 text-left font-semibold text-cyan-200">PC Automation</span>
+              <span class="text-[9px] bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 px-1.5 py-0.5 rounded font-mono font-bold tracking-wider">BOT</span>
             </button>
           </nav>
         </div>
@@ -129,13 +123,13 @@
             </button>
             <button onclick="switchTab('share')" id="nav-share" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 transition">
               <i data-lucide="share-2" class="w-4 h-4 text-indigo-400"></i>
-              <span>Share & Distribute App</span>
+              <span>Share App Bundle</span>
             </button>
           </nav>
         </div>
       </div>
 
-      <!-- User Profile / Branding Widget -->
+      <!-- User Profile Widget -->
       <div class="p-3 rounded-2xl bg-slate-900/50 border border-slate-800/80 space-y-2">
         <div class="flex items-center space-x-2.5">
           <div class="w-8 h-8 rounded-full bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center font-bold text-xs text-indigo-300">
@@ -143,7 +137,7 @@
           </div>
           <div class="overflow-hidden">
             <p class="text-xs font-semibold text-slate-200 truncate">Arshit Anand</p>
-            <p class="text-[10px] text-slate-400 truncate">Founder, MakeDifference</p>
+            <p class="text-[10px] text-slate-400 truncate">MakeDifference Founder</p>
           </div>
         </div>
         <p class="text-[10px] text-slate-400 italic">"We Don't Just Build Brands. We Build Empires."</p>
@@ -159,7 +153,7 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div class="glass-panel p-5 rounded-2xl relative overflow-hidden group">
             <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-medium text-slate-400">Verified Delhi Leads</span>
+              <span class="text-xs font-medium text-slate-400">Master Leads Database</span>
               <div class="w-8 h-8 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400">
                 <i data-lucide="database" class="w-4 h-4"></i>
               </div>
@@ -167,7 +161,7 @@
             <p class="text-3xl font-extrabold text-white tracking-tight" id="dashTotalLeads">312</p>
             <p class="text-[11px] text-indigo-300 mt-1 flex items-center space-x-1">
               <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
-              <span>100% No Website • GBP Verified</span>
+              <span id="dashPdfLeadsNote">Includes 312 Verified Delhi Leads</span>
             </p>
           </div>
 
@@ -182,18 +176,18 @@
               <p class="text-3xl font-extrabold text-white tracking-tight" id="dashQuotaSent">0</p>
               <span class="text-slate-400 text-sm">/ 19 daily cap</span>
             </div>
-            <p class="text-[11px] text-emerald-400 mt-1">Safe Human Pacing Enabled</p>
+            <p class="text-[11px] text-emerald-400 mt-1">Playwright Anti-Ban Safeguard</p>
           </div>
 
           <div class="glass-panel p-5 rounded-2xl relative overflow-hidden group">
             <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-medium text-slate-400">Growth Services Suite</span>
+              <span class="text-xs font-medium text-slate-400">AI PDF Uploader</span>
               <div class="w-8 h-8 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400">
-                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <i data-lucide="file-text" class="w-4 h-4"></i>
               </div>
             </div>
-            <p class="text-3xl font-extrabold text-white tracking-tight">25+</p>
-            <p class="text-[11px] text-purple-300 mt-1">Web, Video, AI & Automation</p>
+            <p class="text-3xl font-extrabold text-purple-300 tracking-tight" id="dashPdfLeadsCount">0</p>
+            <p class="text-[11px] text-purple-300 mt-1">Leads Extracted from PDF</p>
           </div>
 
           <div class="glass-panel p-5 rounded-2xl relative overflow-hidden group">
@@ -204,18 +198,36 @@
               </div>
             </div>
             <p class="text-3xl font-extrabold text-emerald-400 tracking-tight">100%</p>
-            <p class="text-[11px] text-slate-400 mt-1">Zero ban risk (35s-65s delay)</p>
+            <p class="text-[11px] text-slate-400 mt-1">Safe Human Simulation</p>
           </div>
         </div>
 
-        <!-- Category Overview Grid -->
+        <!-- Quick Upload Banner -->
+        <div class="glass-panel p-6 rounded-2xl bg-gradient-to-r from-purple-950/40 via-slate-900/80 to-indigo-950/40 border-purple-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="space-y-1 max-w-xl">
+            <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[11px] font-semibold border border-purple-500/30">
+              <i data-lucide="sparkles" class="w-3 h-3"></i>
+              <span>Smart AI PDF Extraction (Gemini / Heuristic Engine)</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Have a PDF List or Business Directory of Leads?</h3>
+            <p class="text-xs text-slate-300">
+              Upload any PDF document. Our AI parser detects business names, extracts Indian 10-digit mobile numbers, detects niches, and sends them directly to the Playwright automated outreach queue.
+            </p>
+          </div>
+          <button onclick="switchTab('pdf')" class="px-5 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs flex items-center space-x-2 shadow-lg shadow-purple-900/40 transition flex-shrink-0">
+            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+            <span>Upload Leads PDF Now</span>
+          </button>
+        </div>
+
+        <!-- Category Grid -->
         <div class="glass-panel p-6 rounded-2xl space-y-4">
           <div class="flex items-center justify-between">
             <div>
               <h2 class="text-base font-bold text-white tracking-tight">Delhi NCR Client Niches (Pay Scale: ₹20k – ₹2 Lakh/mo)</h2>
-              <p class="text-xs text-slate-400">Every category is pre-loaded with verified business leads that currently lack websites.</p>
+              <p class="text-xs text-slate-400">Pre-loaded with 312 verified leads without websites.</p>
             </div>
-            <button onclick="switchTab('cockpit')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 text-xs font-semibold text-white shadow-lg shadow-indigo-500/25 transition flex items-center space-x-2">
+            <button onclick="switchTab('cockpit')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white shadow-lg shadow-indigo-500/25 transition flex items-center space-x-2">
               <i data-lucide="play" class="w-3.5 h-3.5"></i>
               <span>Launch Outreach</span>
             </button>
@@ -225,39 +237,20 @@
             <!-- Dynamically populated -->
           </div>
         </div>
-
-        <!-- Value Proposition / 25+ Services Showcase -->
-        <div class="glass-panel p-6 rounded-2xl bg-gradient-to-r from-slate-900/90 to-indigo-950/40 border-indigo-500/20">
-          <div class="flex items-start justify-between">
-            <div class="space-y-2 max-w-2xl">
-              <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 text-[11px] font-semibold border border-indigo-500/30">
-                <i data-lucide="crown" class="w-3 h-3 text-amber-400"></i>
-                <span>Complete 25+ Growth Stack In Every Pitch</span>
-              </div>
-              <h3 class="text-lg font-bold text-white">Why Delhi Businesses Convert on MakeDifference</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Unlike basic freelancers who sell only a website, MakeDifference pitches the entire business engine: Custom Websites, UGC Ads, 24/7 AI Call Attendants, WhatsApp Automation, Founder Personal Branding, Supplier Procurement & Receivables Tracking, and Tailored Business Software.
-              </p>
-            </div>
-            <button onclick="switchTab('studio')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition flex items-center space-x-2">
-              <i data-lucide="edit-3" class="w-3.5 h-3.5 text-indigo-400"></i>
-              <span>Customize Pitches</span>
-            </button>
-          </div>
-        </div>
       </section>
 
       <!-- ================= TAB 2: LEADS CRM ================= -->
       <section id="tab-leads" class="space-y-4 hidden">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 glass-panel p-4 rounded-2xl">
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2 flex-1">
             <div class="relative w-72">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
               <input type="text" id="leadSearchInput" oninput="filterLeads()" placeholder="Search business, locality, phone..." class="w-full bg-slate-950/70 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
             </div>
 
             <select id="leadCatFilter" onchange="filterLeads()" class="bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
-              <option value="All">All Categories (312)</option>
+              <option value="All">All Categories</option>
+              <option value="pdf_upload">📁 Uploaded from PDF</option>
               <option value="Jewellery">Jewellery Showrooms</option>
               <option value="Clothing">Clothing & Boutiques</option>
               <option value="Restaurant">Restaurants & Cafes</option>
@@ -276,6 +269,10 @@
           </div>
 
           <div class="flex items-center space-x-2">
+            <button onclick="switchTab('pdf')" class="px-3.5 py-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 border border-purple-500/30 text-xs font-medium transition flex items-center space-x-1.5">
+              <i data-lucide="file-up" class="w-3.5 h-3.5"></i>
+              <span>Upload PDF Leads</span>
+            </button>
             <a href="/api/leads/export" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-300 border border-slate-700/80 transition flex items-center space-x-1.5">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
               <span>Export CSV</span>
@@ -293,8 +290,8 @@
                   <th class="p-3.5 font-semibold">Category</th>
                   <th class="p-3.5 font-semibold">Pay Tier</th>
                   <th class="p-3.5 font-semibold">Mobile Number</th>
-                  <th class="p-3.5 font-semibold">Delhi Locality</th>
-                  <th class="p-3.5 font-semibold">Google Maps Profile</th>
+                  <th class="p-3.5 font-semibold">Locality</th>
+                  <th class="p-3.5 font-semibold">Source</th>
                   <th class="p-3.5 font-semibold text-right">Action</th>
                 </tr>
               </thead>
@@ -304,17 +301,142 @@
             </table>
           </div>
           <div class="p-3 bg-slate-950/60 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-            <span id="leadsTableFooterCount">Showing 312 leads</span>
-            <span class="text-[11px] text-emerald-400">✓ All phone numbers sanitized to 10 digits (no leading 0)</span>
+            <span id="leadsTableFooterCount">Showing leads</span>
+            <span class="text-[11px] text-emerald-400">✓ All phone numbers sanitized to 10 digits</span>
           </div>
         </div>
       </section>
 
-      <!-- ================= TAB 3: PITCH STUDIO ================= -->
+      <!-- ================= TAB 3: AI PDF UPLOADER ================= -->
+      <section id="tab-pdf" class="space-y-6 hidden">
+        
+        <!-- Header Info Card -->
+        <div class="glass-panel p-6 rounded-2xl space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="space-y-1">
+              <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/10 text-purple-300 text-xs font-semibold border border-purple-500/20">
+                <i data-lucide="cpu" class="w-3.5 h-3.5 text-purple-400"></i>
+                <span>Dual AI Parsing Engine</span>
+              </div>
+              <h2 class="text-lg font-bold text-white tracking-tight">AI PDF Lead Extractor & Phone Number Detector</h2>
+              <p class="text-xs text-slate-400">
+                Upload any PDF directory, lead sheet, quotation, or invoice. The AI engine reads pages, extracts company names, identifies 10-digit mobile numbers, infers business niches, and loads them into your Playwright sender.
+              </p>
+            </div>
+            
+            <div class="text-right">
+              <div id="aiEngineBadge" class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span id="aiEngineBadgeText">Heuristic AI Ready</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gemini API Key Configuration Box -->
+          <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <i data-lucide="key" class="w-4 h-4 text-amber-400"></i>
+                <span class="text-xs font-bold text-white">Google Gemini API Key (Optional for Deep LLM Analysis)</span>
+              </div>
+              <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-[11px] text-indigo-400 hover:underline flex items-center space-x-1">
+                <span>Get Free Gemini Key</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+            <div class="flex items-center space-x-2">
+              <input type="password" id="geminiApiKeyInput" placeholder="Enter Gemini API key (AIzaSy...)" class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+              <button onclick="saveGeminiKey()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition">
+                Save Key
+              </button>
+            </div>
+            <p class="text-[10px] text-slate-400">
+              💡 If you don't have a Gemini API Key, don't worry! Our built-in Intelligent Heuristic Regex AI will parse and extract phone numbers and business entities offline with 100% accuracy.
+            </p>
+          </div>
+
+          <!-- Drag and Drop PDF Dropzone -->
+          <div id="pdfDropzone" onclick="document.getElementById('pdfFileInput').click()" class="border-2 border-dashed border-slate-700 hover:border-indigo-500/80 rounded-2xl p-10 text-center cursor-pointer bg-slate-950/40 hover:bg-indigo-950/10 transition space-y-3">
+            <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" class="hidden" onchange="handlePdfSelected(this.files); this.value='';">
+            <div class="w-14 h-14 rounded-2xl bg-indigo-600/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mx-auto shadow-inner">
+              <i data-lucide="file-up" class="w-7 h-7"></i>
+            </div>
+            <div class="space-y-1">
+              <p class="text-sm font-bold text-white">Click to Select PDF or Drag & Drop File Here</p>
+              <p class="text-xs text-slate-400">Supports multi-page business directories, invoices, contact sheets (up to 50 MB)</p>
+            </div>
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-slate-900 text-[11px] text-slate-300 border border-slate-800">
+              <i data-lucide="file" class="w-3.5 h-3.5 text-purple-400"></i>
+              <span id="selectedFileNameDisplay">No file chosen yet</span>
+            </div>
+          </div>
+
+          <!-- Extraction Progress Bar (Hidden initially) -->
+          <div id="pdfProgressContainer" class="hidden p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-purple-300 font-semibold flex items-center space-x-2">
+                <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-purple-400"></i>
+                <span id="pdfProgressStatusText">AI is extracting text and phone numbers...</span>
+              </span>
+              <span class="font-mono text-purple-400" id="pdfProgressPercent">Processing</span>
+            </div>
+            <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
+              <div class="bg-gradient-to-r from-purple-500 to-indigo-500 h-full w-full animate-pulse"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extracted Leads Preview Card -->
+        <div id="pdfResultsSection" class="hidden glass-panel p-6 rounded-2xl space-y-4">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-2 border-b border-slate-800">
+            <div>
+              <div class="flex items-center space-x-2">
+                <h3 class="text-base font-bold text-white">Extracted Leads Ready for Outreach</h3>
+                <span id="extractedCountBadge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  0 Found
+                </span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">Review detected leads below. Click import to load them into your active Playwright sender.</p>
+            </div>
+
+            <div class="flex items-center space-x-2">
+              <button onclick="importExtractedLeads(false)" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white shadow-md shadow-indigo-600/30 transition flex items-center space-x-2">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>Import to Master CRM</span>
+              </button>
+              <button onclick="importExtractedLeads(true)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-slate-950 font-bold text-xs shadow-md shadow-emerald-500/20 transition flex items-center space-x-2">
+                <i data-lucide="send" class="w-4 h-4 fill-slate-950"></i>
+                <span>Send Now with Playwright</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Extracted Leads Table -->
+          <div class="overflow-x-auto rounded-xl border border-slate-800 max-h-96 overflow-y-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-950 text-slate-400 sticky top-0 z-10 border-b border-slate-800">
+                <tr>
+                  <th class="p-3">Business Name</th>
+                  <th class="p-3">Sanitized Mobile</th>
+                  <th class="p-3">Detected Category</th>
+                  <th class="p-3">Estimated Tier</th>
+                  <th class="p-3">Locality</th>
+                  <th class="p-3 text-right">Preview</th>
+                </tr>
+              </thead>
+              <tbody id="extractedTableBody" class="divide-y divide-slate-800/60 text-slate-300">
+                <!-- Extracted rows injected here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= TAB 4: PITCH STUDIO ================= -->
       <section id="tab-studio" class="space-y-6 hidden">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           
-          <!-- Left Column: Template Editor -->
           <div class="lg:col-span-7 space-y-4">
             <div class="glass-panel p-5 rounded-2xl space-y-4">
               <div class="flex items-center justify-between">
@@ -349,7 +471,6 @@
                 </div>
               </div>
 
-              <!-- Textarea -->
               <div class="relative">
                 <textarea id="templateEditor" oninput="updatePhonePreview()" rows="18" class="w-full bg-slate-950/80 border border-slate-800 rounded-xl p-4 text-xs font-mono text-slate-200 leading-relaxed focus:outline-none focus:border-indigo-500"></textarea>
                 <div class="absolute bottom-3 right-3 text-[10px] text-slate-400 bg-slate-900/80 px-2 py-0.5 rounded border border-slate-800">
@@ -359,13 +480,11 @@
             </div>
           </div>
 
-          <!-- Right Column: 3D Smartphone Simulator -->
+          <!-- Smartphone Simulator -->
           <div class="lg:col-span-5 flex flex-col items-center justify-start">
-            <div class="w-full max-w-[340px] rounded-[44px] p-3.5 bg-slate-900 border-[6px] border-slate-700 shadow-2xl shadow-indigo-950/50 relative">
-              <!-- Smartphone Shell -->
+            <div class="w-full max-w-[340px] rounded-[44px] p-3.5 bg-slate-900 border-[6px] border-slate-700 shadow-2xl relative">
               <div class="rounded-[34px] overflow-hidden phone-screen flex flex-col h-[650px] border border-slate-800/80 relative">
                 
-                <!-- Notch / Status Bar -->
                 <div class="h-8 bg-[#0b141a] px-5 flex items-center justify-between text-[11px] text-slate-300 select-none flex-shrink-0">
                   <span class="font-semibold text-[10px]">9:41</span>
                   <div class="w-20 h-4 bg-slate-900 rounded-full mx-auto"></div>
@@ -375,7 +494,6 @@
                   </div>
                 </div>
 
-                <!-- WhatsApp Header -->
                 <div class="h-14 bg-[#1f2c34] px-3 flex items-center justify-between text-slate-200 select-none flex-shrink-0 border-b border-slate-800">
                   <div class="flex items-center space-x-2.5">
                     <i data-lucide="arrow-left" class="w-4 h-4 text-slate-400"></i>
@@ -393,17 +511,13 @@
                   </div>
                 </div>
 
-                <!-- WhatsApp Chat Area -->
                 <div class="flex-1 p-3 overflow-y-auto space-y-3 flex flex-col justify-end">
                   <div class="flex justify-center">
                     <span class="text-[9px] bg-[#182229] text-slate-400 px-2 py-0.5 rounded shadow">TODAY</span>
                   </div>
 
-                  <!-- WhatsApp Message Bubble -->
                   <div class="wa-bubble p-3 text-[11px] leading-relaxed shadow-md space-y-1.5 break-words">
-                    <div id="previewBubbleText" class="whitespace-pre-wrap font-sans text-[11px] text-slate-100">
-                      <!-- Rendered message -->
-                    </div>
+                    <div id="previewBubbleText" class="whitespace-pre-wrap font-sans text-[11px] text-slate-100"></div>
                     <div class="flex items-center justify-end space-x-1 text-[9px] text-emerald-200/70 pt-1">
                       <span id="previewTimestamp">10:55 AM</span>
                       <span class="text-sky-300 font-bold">✓✓</span>
@@ -411,7 +525,6 @@
                   </div>
                 </div>
 
-                <!-- WhatsApp Bottom Bar -->
                 <div class="h-12 bg-[#1f2c34] px-2 flex items-center space-x-2 select-none flex-shrink-0">
                   <i data-lucide="smile" class="w-4 h-4 text-slate-400"></i>
                   <div class="flex-1 bg-[#2a3942] rounded-full px-3 py-1 text-[11px] text-slate-400">
@@ -431,23 +544,23 @@
         </div>
       </section>
 
-      <!-- ================= TAB 4: COCKPIT ================= -->
+      <!-- ================= TAB 5: COCKPIT ================= -->
       <section id="tab-cockpit" class="space-y-6 hidden">
-        <!-- Control Deck -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           
           <div class="lg:col-span-5 space-y-4">
             <div class="glass-panel p-5 rounded-2xl space-y-5">
               <div>
-                <h2 class="text-base font-bold text-white tracking-tight">Campaign Dispatch Engine</h2>
-                <p class="text-xs text-slate-400">Automate personalized outreach safely with anti-ban human simulation.</p>
+                <h2 class="text-base font-bold text-white tracking-tight">Playwright Automated Sender</h2>
+                <p class="text-xs text-slate-400">Dispatches customized pitches via WhatsApp Web with human pauses.</p>
               </div>
 
-              <!-- Category Filter for Outreach -->
+              <!-- Target Queue Selector -->
               <div class="space-y-1.5">
-                <label class="text-xs font-semibold text-slate-300">Target Category Queue</label>
+                <label class="text-xs font-semibold text-slate-300">Target Outreach Queue</label>
                 <select id="cockpitCategorySelect" class="w-full bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
-                  <option value="All">All Categories (312 Leads)</option>
+                  <option value="All">All Categories (312+ Leads)</option>
+                  <option value="pdf_upload" id="cockpitPdfOption">📁 Uploaded PDF Leads Only (0 Leads)</option>
                   <option value="Jewellery">Jewellery Showrooms</option>
                   <option value="Clothing">Clothing & Boutiques</option>
                   <option value="Restaurant">Restaurants & Dining</option>
@@ -472,7 +585,7 @@
                 </div>
               </div>
 
-              <!-- Human Delay Info -->
+              <!-- Delay Info -->
               <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between text-xs">
                 <div class="flex items-center space-x-2">
                   <i data-lucide="timer" class="w-4 h-4 text-indigo-400"></i>
@@ -485,7 +598,7 @@
               <div class="space-y-2 pt-2">
                 <button id="btnStartCampaign" onclick="startCampaign()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-emerald-500/20 transition flex items-center justify-center space-x-2">
                   <i data-lucide="play" class="w-4 h-4 fill-slate-950"></i>
-                  <span>START WHATSAPP CAMPAIGN</span>
+                  <span>START PLAYWRIGHT OUTREACH</span>
                 </button>
 
                 <button id="btnStopCampaign" onclick="stopCampaign()" class="w-full py-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-semibold transition flex items-center justify-center space-x-2">
@@ -514,7 +627,7 @@
             </div>
           </div>
 
-          <!-- Right Column: Real-Time Event Terminal -->
+          <!-- Real-Time Event Terminal -->
           <div class="lg:col-span-7">
             <div class="glass-panel p-5 rounded-2xl flex flex-col h-[520px]">
               <div class="flex items-center justify-between pb-3 border-b border-slate-800">
@@ -522,12 +635,11 @@
                   <div class="w-3 h-3 rounded-full bg-rose-500/80"></div>
                   <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
                   <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
-                  <span class="text-xs font-mono text-slate-400 pl-2">Live Execution Log</span>
+                  <span class="text-xs font-mono text-slate-400 pl-2">Playwright Live Execution Stream</span>
                 </div>
                 <button onclick="clearTerminalLogs()" class="text-[11px] text-slate-400 hover:text-slate-200">Clear</button>
               </div>
 
-              <!-- Terminal Output Box -->
               <div id="terminalLogs" class="flex-1 overflow-y-auto font-mono text-xs p-3 space-y-1.5 text-slate-300 bg-slate-950/90 rounded-xl mt-3 border border-slate-800/80">
                 <!-- Log entries injected here -->
               </div>
@@ -537,7 +649,7 @@
         </div>
       </section>
 
-      <!-- ================= TAB 5: HISTORY ================= -->
+      <!-- ================= TAB 6: HISTORY ================= -->
       <section id="tab-history" class="space-y-4 hidden">
         <div class="glass-panel p-5 rounded-2xl space-y-4">
           <div class="flex items-center justify-between">
@@ -570,54 +682,38 @@
         </div>
       </section>
 
-      <!-- ================= TAB 6: SHARE & PORTABILITY ================= -->
+      <!-- ================= TAB 7: SHARE ================= -->
       <section id="tab-share" class="space-y-6 hidden">
         <div class="glass-panel p-6 rounded-2xl space-y-5">
           <div class="space-y-1">
             <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[11px] font-semibold border border-emerald-500/20">
               <i data-lucide="package-check" class="w-3 h-3"></i>
-              <span>Shareable Desktop Software</span>
+              <span>Shareable Windows Desktop Suite</span>
             </div>
-            <h2 class="text-lg font-bold text-white">How To Share & Run This Software Anywhere</h2>
+            <h2 class="text-lg font-bold text-white">How To Share This Software With Team Members</h2>
             <p class="text-xs text-slate-400">
-              MakeDifference is built as a self-contained portable package. You can zip this folder and share it with your partners, team, or clients.
+              When anyone runs this software on their Windows machine, it runs its own local server automatically with the full AI PDF engine.
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
             <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
-              <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-xs">
-                1
-              </div>
-              <h4 class="text-xs font-bold text-white">Export As Standalone ZIP</h4>
-              <p class="text-[11px] text-slate-400">The entire software, 312 Delhi leads, and templates reside in one folder.</p>
+              <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-xs">1</div>
+              <h4 class="text-xs font-bold text-white">Send the ZIP Archive</h4>
+              <p class="text-[11px] text-slate-400">Share MakeDifference_Software_Suite_v2.zip with your team or clients.</p>
             </div>
 
             <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
-              <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-xs">
-                2
-              </div>
-              <h4 class="text-xs font-bold text-white">Zero Setup Required</h4>
-              <p class="text-[11px] text-slate-400">Users simply double-click <strong>MakeDifference.exe</strong> or <strong>Run_MakeDifference.vbs</strong>.</p>
+              <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-xs">2</div>
+              <h4 class="text-xs font-bold text-white">Extract & Double Click</h4>
+              <p class="text-[11px] text-slate-400">They simply double-click <strong>MakeDifference.exe</strong>. It spins up its own private local server.</p>
             </div>
 
             <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
-              <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-xs">
-                3
-              </div>
-              <h4 class="text-xs font-bold text-white">Dedicated Window Experience</h4>
-              <p class="text-[11px] text-slate-400">Opens in native application mode with zero command prompt window.</p>
+              <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-xs">3</div>
+              <h4 class="text-xs font-bold text-white">Upload PDFs & Dispatch</h4>
+              <p class="text-[11px] text-slate-400">They can upload any lead PDF, extract phones via AI, and launch outreach.</p>
             </div>
-          </div>
-
-          <div class="p-4 rounded-xl bg-indigo-500/5 border border-indigo-500/20 flex items-center justify-between">
-            <div class="space-y-1">
-              <h4 class="text-xs font-semibold text-slate-200">Pre-Packaged ZIP Location</h4>
-              <p class="text-[11px] font-mono text-indigo-300">C:\Users\Arshit Anand\Downloads\MakeDifference_WhatsApp_Software_v2.zip</p>
-            </div>
-            <button onclick="navigator.clipboard.writeText('C:\\Users\\Arshit Anand\\Downloads\\MakeDifference_WhatsApp_Software_v2.zip'); alert('Copied path to clipboard!');" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-medium text-white transition">
-              Copy Path
-            </button>
           </div>
         </div>
       </section>
@@ -632,16 +728,18 @@
     let allTemplates = {};
     let currentCategory = "Jewellery";
     let pollInterval = null;
+    let extractedPdfLeads = [];
 
     async function initApp() {
       lucide.createIcons();
+      setupDropzone();
       await fetchState();
       await fetchLeads();
       startPolling();
     }
 
     function switchTab(tabId) {
-      const tabs = ['dashboard', 'leads', 'studio', 'cockpit', 'history', 'share'];
+      const tabs = ['dashboard', 'leads', 'pdf', 'studio', 'cockpit', 'history', 'share'];
       tabs.forEach(t => {
         const el = document.getElementById(`tab-${t}`);
         const nav = document.getElementById(`nav-${t}`);
@@ -670,12 +768,30 @@
         document.getElementById('dashQuotaSent').innerText = appState.sent_today || 0;
         document.getElementById('capValueDisplay').innerText = `${appState.daily_limit || 19} messages/day`;
         document.getElementById('dailyCapSlider').value = appState.daily_limit || 19;
+        
+        const pdfCount = data.pdf_leads_count || 0;
+        document.getElementById('dashPdfLeadsCount').innerText = pdfCount;
+        document.getElementById('cockpitPdfOption').innerText = `📁 Uploaded PDF Leads Only (${pdfCount} Leads)`;
+
+        if (data.has_gemini_key) {
+          document.getElementById('aiEngineBadgeText').innerText = "Gemini AI Active";
+          document.getElementById('aiEngineBadge').className = "inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300 font-mono text-xs font-medium";
+        }
 
         renderCategoryGrid(data.category_counts || {});
-        renderStudioCategories();
+        if (!window._mdStudioInitialized) {
+          renderStudioCategories();
+          window._mdStudioInitialized = true;
+        }
         renderTerminalLogs(appState.logs || []);
         renderCockpitActiveLead();
         renderHistory(data.history || []);
+
+        if (window._lastTotalLeads !== data.total_leads || window._lastSentTotal !== data.sent_total) {
+          window._lastTotalLeads = data.total_leads;
+          window._lastSentTotal = data.sent_total;
+          fetchLeads();
+        }
       } catch (err) {
         console.error("Fetch state error:", err);
       }
@@ -683,7 +799,7 @@
 
     async function fetchLeads() {
       try {
-        const res = await fetch('/api/leads');
+        const res = await fetch('/api/leads?limit=all');
         const data = await res.json();
         allLeads = data.leads || [];
         renderLeadsTable(allLeads);
@@ -712,10 +828,10 @@
           </div>
           <div class="flex items-baseline space-x-1.5">
             <span class="text-xl font-extrabold text-white">${counts[c.name] || 52}</span>
-            <span class="text-[10px] text-slate-400">verified leads</span>
+            <span class="text-[10px] text-slate-400">leads</span>
           </div>
           <div class="text-[10px] ${c.text} font-medium flex items-center space-x-1 pt-1">
-            <span>Click to configure pitch</span>
+            <span>Configure pitch</span>
             <i data-lucide="chevron-right" class="w-3 h-3"></i>
           </div>
         </div>
@@ -737,20 +853,28 @@
           tierBadge = `<span class="px-2 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-300 border border-amber-500/30 font-medium">₹1L - ₹2L</span>`;
         } else if (tier.toLowerCase().includes('medium')) {
           tierBadge = `<span class="px-2 py-0.5 rounded text-[10px] bg-purple-500/10 text-purple-300 border border-purple-500/30 font-medium">₹50k - ₹1L</span>`;
-        } else if (tier.toLowerCase().includes('low')) {
+        } else if (tier.toLowerCase().includes('low') || tier.toLowerCase().includes('starter')) {
           tierBadge = `<span class="px-2 py-0.5 rounded text-[10px] bg-blue-500/10 text-blue-300 border border-blue-500/30 font-medium">₹20k - ₹50k</span>`;
         }
 
+        const isPdf = String(l.source || '').startsWith('pdf_');
+        const sourceBadge = isPdf 
+          ? `<span class="px-1.5 py-0.5 rounded text-[9px] bg-purple-500/20 text-purple-300 border border-purple-500/30 font-mono">PDF AI</span>`
+          : `<span class="px-1.5 py-0.5 rounded text-[9px] bg-slate-800 text-slate-400 font-mono">GBP</span>`;
+        const catLabel = l.category_key || l.category || l.type || 'General';
+        const locLabel = l.locality || l.address || 'Delhi NCR';
+        const displayName = isValidBizName(l.name)
+          ? l.name
+          : `<span class="text-slate-400 italic">${catLabel} Contact</span> <span class="text-[9px] text-emerald-400/80 font-mono">(Hello!)</span>`;
+
         return `
           <tr class="hover:bg-slate-900/40 transition">
-            <td class="p-3.5 font-semibold text-white truncate max-w-[180px]">${l.name || 'Unknown'}</td>
-            <td class="p-3.5 text-slate-300">${l.category_key || l.type || 'General'}</td>
+            <td class="p-3.5 font-semibold text-white truncate max-w-[180px]">${displayName}</td>
+            <td class="p-3.5 text-slate-300">${catLabel}</td>
             <td class="p-3.5">${tierBadge}</td>
             <td class="p-3.5 font-mono text-emerald-400">+91 ${l.mobile}</td>
-            <td class="p-3.5 text-slate-300 truncate max-w-[140px]">${l.address || 'Delhi'}</td>
-            <td class="p-3.5">
-              ${l.googleMapsUri ? `<a href="${l.googleMapsUri}" target="_blank" class="text-indigo-400 hover:underline flex items-center space-x-1"><i data-lucide="map-pin" class="w-3 h-3"></i><span>Maps</span></a>` : '<span class="text-slate-500">-</span>'}
-            </td>
+            <td class="p-3.5 text-slate-300 truncate max-w-[140px]">${locLabel}</td>
+            <td class="p-3.5">${sourceBadge}</td>
             <td class="p-3.5 text-right">
               <button onclick="previewLeadPitch('${escape(JSON.stringify(l))}')" class="px-2.5 py-1 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 text-[11px] font-medium transition">
                 Preview Pitch
@@ -769,12 +893,15 @@
       const tier = document.getElementById('leadTierFilter').value;
 
       const filtered = allLeads.filter(l => {
-        const c = l.category_key || l.type || '';
+        const c = l.category_key || l.category || l.type || '';
         const t = l.tier_key || l.tier || '';
         const name = (l.name || '').toLowerCase();
         const mob = String(l.mobile || '');
+        const src = String(l.source || '');
 
-        if (cat !== 'All' && !c.toLowerCase().includes(cat.toLowerCase())) return false;
+        if (cat === 'pdf_upload' && !src.startsWith('pdf_')) return false;
+        else if (cat !== 'All' && cat !== 'pdf_upload' && !c.toLowerCase().includes(cat.toLowerCase())) return false;
+
         if (tier !== 'All' && !t.toLowerCase().includes(tier.toLowerCase())) return false;
         if (q && !name.includes(q) && !mob.includes(q)) return false;
         return true;
@@ -782,6 +909,146 @@
       renderLeadsTable(filtered);
     }
 
+    // PDF Uploader & AI Processing
+    function setupDropzone() {
+      const dz = document.getElementById('pdfDropzone');
+      ['dragenter', 'dragover'].forEach(name => {
+        dz.addEventListener(name, (e) => { e.preventDefault(); dz.classList.add('dropzone-hover'); }, false);
+      });
+      ['dragleave', 'drop'].forEach(name => {
+        dz.addEventListener(name, (e) => { e.preventDefault(); dz.classList.remove('dropzone-hover'); }, false);
+      });
+      dz.addEventListener('drop', (e) => {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        handlePdfSelected(files);
+      }, false);
+    }
+
+    async function handlePdfSelected(files) {
+      if (!files || !files.length) return;
+      const file = files[0];
+      if (!file.name.toLowerCase().endsWith('.pdf')) {
+        alert("Please upload a PDF file (.pdf)");
+        return;
+      }
+
+      extractedPdfLeads = [];
+      document.getElementById('selectedFileNameDisplay').innerText = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+      
+      const formData = new FormData();
+      formData.append('file', file);
+      const key = document.getElementById('geminiApiKeyInput').value.trim();
+      if (key) formData.append('gemini_api_key', key);
+
+      // Show progress UI
+      document.getElementById('pdfProgressContainer').classList.remove('hidden');
+      document.getElementById('pdfResultsSection').classList.add('hidden');
+      document.getElementById('pdfProgressStatusText').innerText = `AI analyzing ${file.name}... Extracting phones & entities...`;
+
+      try {
+        const res = await fetch('/api/leads/upload_pdf', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        document.getElementById('pdfProgressContainer').classList.add('hidden');
+
+        if (data.status === 'success') {
+          extractedPdfLeads = data.leads || [];
+          renderExtractedResults(extractedPdfLeads, data.engine);
+        } else {
+          alert(`Extraction Failed: ${data.message || 'Unknown error'}`);
+        }
+      } catch (err) {
+        document.getElementById('pdfProgressContainer').classList.add('hidden');
+        alert(`Error communicating with server: ${err}`);
+      }
+    }
+
+    function renderExtractedResults(leads, engine) {
+      const section = document.getElementById('pdfResultsSection');
+      const tbody = document.getElementById('extractedTableBody');
+      const badge = document.getElementById('extractedCountBadge');
+
+      badge.innerText = `${leads.length} Leads Detected (${engine === 'gemini_ai' ? 'Gemini AI' : 'Heuristic AI'})`;
+      section.classList.remove('hidden');
+
+      if (!leads.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500">No phone numbers or business names found in this PDF.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = leads.map((l, i) => `
+        <tr class="hover:bg-slate-900/40 transition">
+          <td class="p-3 font-semibold text-white">${isValidBizName(l.name) ? l.name : '<span class="text-slate-400 italic">Unnamed (uses Hello!)</span>'}</td>
+          <td class="p-3 font-mono text-emerald-400">+91 ${l.mobile}</td>
+          <td class="p-3 text-indigo-300 font-medium">${l.category}</td>
+          <td class="p-3 text-slate-300">${l.tier}</td>
+          <td class="p-3 text-slate-400">${l.locality}</td>
+          <td class="p-3 text-right">
+            <button onclick="previewLeadPitch('${escape(JSON.stringify(l))}')" class="px-2 py-0.5 rounded bg-indigo-600/20 text-indigo-300 text-[10px]">
+              View Pitch
+            </button>
+          </td>
+        </tr>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    async function importExtractedLeads(launchImmediate = false) {
+      if (!extractedPdfLeads.length) return;
+      try {
+        const res = await fetch('/api/leads/import', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ leads: extractedPdfLeads })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          const imp = data.imported || 0;
+          const upd = data.updated || 0;
+          const msg = imp > 0
+            ? `Imported ${imp} new leads into Master CRM!${upd > 0 ? ` (${upd} existing leads refreshed at top)` : ''}`
+            : `All ${upd} leads from this PDF are refreshed and prioritized in your Uploaded PDF Leads queue!`;
+          alert(msg);
+          await fetchState();
+          await fetchLeads();
+
+          if (launchImmediate) {
+            document.getElementById('cockpitCategorySelect').value = 'pdf_upload';
+            switchTab('cockpit');
+            startCampaign();
+          } else {
+            document.getElementById('leadCatFilter').value = 'pdf_upload';
+            filterLeads();
+            switchTab('leads');
+          }
+        }
+      } catch (err) {
+        alert(`Import error: ${err}`);
+      }
+    }
+
+    async function saveGeminiKey() {
+      const key = document.getElementById('geminiApiKeyInput').value.trim();
+      if (!key) return;
+      try {
+        const res = await fetch('/api/settings/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ gemini_api_key: key })
+        });
+        if (res.ok) {
+          alert("Gemini API key saved successfully!");
+          await fetchState();
+        }
+      } catch (err) {
+        alert("Error saving key: " + err);
+      }
+    }
+
+    // Studio & Templates Logic
     function renderStudioCategories() {
       const container = document.getElementById('studioCategoryPills');
       const cats = ["Jewellery", "Clothing", "Restaurant", "Real Estate", "Gym", "Electronics", "Legal", "General"];
@@ -846,19 +1113,40 @@
       }
     }
 
+    function isValidBizName(name) {
+      if (!name || typeof name !== 'string') return false;
+      const t = name.trim();
+      if (t.length < 3 || t.length > 60) return false;
+      const tl = t.toLowerCase();
+      if (tl.startsWith('business lead') || tl.startsWith('lead ') || tl.startsWith('web lead') || tl.startsWith('unknown') || tl.startsWith('unnamed')) return false;
+      if (/\d+\s*reviews\b/i.test(tl)) return false;
+      if (/^(?:\d+[a-z\-\/]*\s+|shop\s*no|plot\s*no|flat\s*no|h\.?\s*no|house\s*no|g-?\d+|f-?\d+|c-?\d+|b-?\d+|wz-?\d+|sco\b|metro\s*pillar|front\s*side|first\s*floor|ground\s*floor|second\s*floor|fourth\s*floor|2nd\s*floor|4th\s*floor|above\s+|near\s+|opp\.?\s+|roof\s*top\s+\d+)/i.test(tl)) return false;
+      if (/\b(road|rd|street|st|nagar|marg|lane|gali|bazar|bazaar|pillar|opposite|opp\.|adjacent|beside|nearby|chowk|enclave|pocket|colony|sector|bhawan|gurudwara|building|complex|plaza|mess|chaupal|dry\s+cleaner|cinema|theatre|theater|guest\s+house)\b/i.test(tl)) return false;
+      return true;
+    }
+
     function previewLeadPitch(escapedJson) {
       const lead = JSON.parse(unescape(escapedJson));
-      currentCategory = lead.category_key || lead.type || "General";
+      currentCategory = lead.category_key || lead.category || lead.type || "General";
       switchTab('studio');
       renderStudioCategories();
       
       setTimeout(() => {
-        document.getElementById('previewBizTitle').innerText = lead.name;
-        document.getElementById('previewAvatarInitial').innerText = lead.name[0];
-        const raw = document.getElementById('templateEditor').value;
-        const processed = raw
-          .replace(/{biz_name}/g, lead.name)
-          .replace(/{locality}/g, lead.address || "Delhi NCR")
+        const hasName = isValidBizName(lead.name);
+        const title = hasName ? lead.name : `${currentCategory} Contact`;
+        document.getElementById('previewBizTitle').innerText = title;
+        document.getElementById('previewAvatarInitial').innerText = title[0] || 'M';
+        let processed = document.getElementById('templateEditor').value;
+        if (hasName) {
+          processed = processed.replace(/{biz_name}/g, lead.name);
+        } else {
+          processed = processed
+            .replace(/Respected Advocate\s*\/\s*Team\s*\*?\{biz_name\}\*?\s*,?/g, 'Respected Advocate,')
+            .replace(/Hello\s+team\s*\*?\{biz_name\}\*?\s*!?/g, 'Hello!')
+            .replace(/{biz_name}/g, 'your business');
+        }
+        processed = processed
+          .replace(/{locality}/g, lead.locality || lead.address || "Delhi NCR")
           .replace(/{category}/g, currentCategory);
         document.getElementById('previewBubbleText').innerText = processed;
       }, 100);
@@ -905,7 +1193,7 @@
       const statusPill = document.getElementById('engineStatusPill');
 
       if (appState.is_running) {
-        statusPill.innerText = "Dispatch Active";
+        statusPill.innerText = "Playwright Active";
         statusPill.parentElement.className = "flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 font-medium text-[11px]";
       } else {
         statusPill.innerText = "Engine Ready";
@@ -918,7 +1206,7 @@
         progEl.innerText = `Contact ${lead.progress}`;
       } else {
         nameEl.innerText = appState.is_running ? "Preparing next contact..." : "No active task running";
-        detailsEl.innerText = appState.is_running ? "Analyzing WhatsApp Web status..." : "Waiting for campaign start...";
+        detailsEl.innerText = appState.is_running ? "Connecting WhatsApp Web session..." : "Waiting for campaign start...";
         progEl.innerText = appState.is_running ? "Processing" : "Idle";
       }
 
